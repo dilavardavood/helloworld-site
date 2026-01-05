@@ -1,5 +1,7 @@
 import React from 'react';
 import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { featureFlags } from '../config/featureFlags';
+
 
 const Footer = () => {
     return (
@@ -25,8 +27,9 @@ const Footer = () => {
                         <li><a href="#" className="hover:text-[var(--color-primary)] transition-colors">Home</a></li>
                         <li><a href="#services" className="hover:text-[var(--color-primary)] transition-colors">Services</a></li>
                         <li><a href="#products" className="hover:text-[var(--color-primary)] transition-colors">Products</a></li>
-                        <li><a href="#contact" className="hover:text-[var(--color-primary)] transition-colors">Contact</a></li>
+                        {featureFlags.showContactSection && <li><a href="#contact" className="hover:text-[var(--color-primary)] transition-colors">Contact</a></li>}
                     </ul>
+
                 </div>
 
                 {/* Contact Info */}
@@ -35,7 +38,7 @@ const Footer = () => {
                     <ul className="flex flex-col gap-4 text-sm text-[var(--color-text-muted)]">
                         <li className="flex items-center gap-3 justify-center md:justify-start">
                             <MapPin size={16} className="text-[var(--color-primary)] shrink-0" />
-                            <span>Thriprayar, thrissur , kerala</span>
+                            <span>Thriprayar, Thrissur , Kerala</span>
                         </li>
                         <li className="flex items-start gap-3 justify-center md:justify-start">
                             <Phone size={16} className="text-[var(--color-primary)] mt-1 shrink-0" />

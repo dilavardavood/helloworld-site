@@ -5,6 +5,8 @@ import Footer from './components/Footer';
 import Services from './components/Services';
 import Products from './components/Products';
 import Contact from './components/Contact';
+import { featureFlags } from './config/featureFlags';
+
 
 function App() {
   return (
@@ -14,8 +16,9 @@ function App() {
         <Hero />
         <Services />
         <Products />
-        <Contact />
+        {featureFlags.showContactSection && <Contact />}
       </main>
+
       <Footer />
     </div>
   )

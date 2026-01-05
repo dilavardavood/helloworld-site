@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { featureFlags } from '../config/featureFlags';
+
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -9,9 +11,9 @@ const Navbar = () => {
         { name: 'Home', href: '#' },
         { name: 'Services', href: '#services' },
         { name: 'Products', href: '#products' },
-        { name: 'About', href: '#about' },
-        { name: 'Contact', href: '#contact' },
+        ...(featureFlags.showContactSection ? [{ name: 'Contact', href: '#contact' }] : []),
     ];
+
 
     const toggleMenu = () => setIsOpen(!isOpen);
 

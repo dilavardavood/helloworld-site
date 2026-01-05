@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, Shield } from 'lucide-react';
+import { featureFlags } from '../config/featureFlags';
 
 const Hero = () => {
     return (
@@ -51,13 +52,15 @@ const Hero = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4 md:gap-5 justify-center lg:justify-start px-6 sm:px-0">
-                            <button className="btn-primary group flex items-center gap-3 justify-center text-sm px-8 py-4">
+                            <a href="#products" className="btn-primary group flex items-center gap-3 justify-center text-sm px-8 py-4">
                                 Explore Products
                                 <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                            </button>
-                            <button className="px-8 py-4 border border-white/10 text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm uppercase tracking-widest font-['Orbitron']">
-                                Contact Sales
-                            </button>
+                            </a>
+                            {featureFlags.showContactSection && (
+                                <a href="#contact" className="px-8 py-4 border border-white/10 text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm uppercase tracking-widest font-['Orbitron'] flex items-center justify-center">
+                                    Contact Sales
+                                </a>
+                            )}
                         </div>
                     </motion.div>
 
